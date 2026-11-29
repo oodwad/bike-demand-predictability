@@ -25,9 +25,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import sys
+
 import matplotlib
 
-matplotlib.use("Agg")  # safe in notebooks and in scripts; no GUI backend needed
+# In a plain script we render straight to a file and never open a window.
+# Inside Jupyter / IPython we leave the backend the kernel already chose, so
+# figures still display inline in the notebook.
+if "ipykernel" not in sys.modules and not hasattr(sys, "ps1"):
+    matplotlib.use("Agg")
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
