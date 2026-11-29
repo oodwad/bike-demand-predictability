@@ -28,6 +28,17 @@ Three research questions, each tied to one rung of a feature ladder:
 
 ---
 
+## What each person delivers
+
+| Role | Deliverables | Target | Status |
+|---|---|---|---|
+| **A** Data & features | `notebooks/01_data_and_features.ipynb`, `src/features.py`, `config.yaml` | D2–D4 | ⬜ |
+| **B** Modelling & validation | `notebooks/03_models.ipynb`, `run_all.py`, Table 1–2, Fig. 4–5 | D3–D4 | ⬜ |
+| **C** Interpretation & subgroups | `notebooks/04_shap_and_subgroups.ipynb`, Table 3, Fig. 6–8 | D3–D4 | ⬜ |
+| **D** Figures & report | `notebooks/02_eda.ipynb`, `src/plots.py`, Fig. 1–3, §I · §II · §4.1 · §VI · §VII | ongoing | 🟡 |
+
+> **How to hand in**: send the notebook file, the figure files, and your section text to D. D commits everything to this repository, so `main` stays consistent. If you want to push yourself, use a `feature/<name>-<topic>` branch and open a pull request — do not push to `main` directly.
+
 ## Progress
 
 ### Setup (D1)
