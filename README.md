@@ -44,8 +44,8 @@ Three research questions, each tied to one rung of a feature ladder:
 ### Setup (D1)
 
 - [x] Repository skeleton, `.gitignore`, `requirements.txt`
-- [x] Report outline with section word budgets and figure/table register (`docs/outline.md`)
-- [x] Submission checklist (`docs/qa_checklist.md`)
+- [x] Report outline with section word budgets and figure/table register (`report/outline.md`)
+- [x] Submission checklist (`report/qa_checklist.md`)
 - [x] Reference library in Zotero (9 entries)
 - [x] Python environment and dependencies installed
 
@@ -89,9 +89,8 @@ Three research questions, each tied to one rung of a feature ladder:
 | `src/plots.py` | D | Figure style and save helpers, shared by all notebooks |
 | `config.yaml` | A | Split dates, ladder definitions, random seed |
 | `run_all.py` | B | Runs `01 → 02 → 03 → 04` in order |
-| `report/final_report.pdf` | D | Report, sections I–VII |
+| `report/` | D | `final_report.pdf` (sections I–VII), section drafts, `outline.md` (plan), `qa_checklist.md` (submission check) |
 | `slides/slides.pdf` | D | 16 slides, 20-minute presentation |
-| `docs/` | D | `outline.md`, `qa_checklist.md`, plus working notes as the project proceeds |
 
 ---
 

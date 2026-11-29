@@ -139,7 +139,7 @@
 
 - APA 7，字母序，DOI 齐全
 - 正文每处 `(Author, Year)` 必须在文献表里存在，反之亦然
-- 起步文献见 `docs/references_starter.bib`（**所有 DOI 需在 Zotero 中核对**）
+- 文献统一在 Zotero 的 `CSS5230` 分类中管理，正文引用由 Zotero 的 Word 插件插入
 
 ---
 
