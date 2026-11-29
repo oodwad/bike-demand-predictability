@@ -33,3 +33,6 @@ Thumbs.db
 # ---- Office temp files (Word/WPS lock files) ----
 ~$*
 *.docx~
+
+# ---- plots.py self-test output ----
+_selftest_*.png
