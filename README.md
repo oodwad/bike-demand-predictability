@@ -1,4 +1,4 @@
-﻿# When Is Bike-Sharing Demand Predictable?
+# When Is Bike-Sharing Demand Predictable?
 
 **A Machine Learning Approach to Hourly Demand Forecasting**
 
@@ -25,6 +25,44 @@ Three research questions, each tied to one rung of a feature ladder:
 1. **Chronological validation only.** Outer holdout on the last three months (2012-10-01 → 2012-12-31), inner expanding-window `TimeSeriesSplit(5, gap=1)`. No random K-fold anywhere.
 2. **All predictors available at the forecast origin.** The origin is fixed at `t−1` 23:59. Weather enters as a `t−1` observed value (persistence). Same-hour weather is deliberately excluded because it is unavailable at that origin.
 3. **Single-step direct forecasting.** Each hour uses the observed `t−1` value; no multi-step recursion.
+
+---
+
+## Progress
+
+### Setup (D1)
+
+- [x] Repository skeleton, `.gitignore`, `requirements.txt`
+- [x] Report outline with section word budgets and figure/table register (`docs/outline.md`)
+- [x] Submission checklist (`docs/qa_checklist.md`)
+- [x] Reference library in Zotero (9 entries)
+- [x] Python environment and dependencies installed
+
+### Writing
+
+- [x] **§II Introduction** — 544 words, 8 citations, claims checked against source abstracts (`report/Section_II_Introduction.docx`)
+- [ ] §I Title and Abstract — *needs results*
+- [ ] §III Methodology (A: 3.1–3.3; B: 3.4–3.5)
+- [ ] §IV Results (D: 4.1; B: 4.2; C: 4.3–4.5)
+- [ ] §V Discussion
+- [ ] §VI Conclusion — *needs results*
+- [ ] §VII References (final, generated with Zotero)
+
+### Analysis and figures
+
+- [ ] Data cleaning and feature ladder L0–L4
+- [ ] EDA figures (Fig. 1–3)
+- [ ] Model comparison (Table 1, Fig. 4)
+- [ ] Feature ladder results (Table 2, Fig. 5)
+- [ ] SHAP analysis (Fig. 6–7)
+- [ ] Subgroup analysis (Table 3, Fig. 8)
+
+### Delivery
+
+- [ ] Report PDF (sections I–VII)
+- [ ] Slides (16 pages)
+- [ ] Presentation video (20 minutes, 4 × 5 min)
+- [ ] Public repository tagged `v1.0`
 
 ---
 

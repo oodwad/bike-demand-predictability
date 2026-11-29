@@ -10,7 +10,7 @@
 | 项 | 值 |
 |---|---|
 | 标题 | When Is Bike-Sharing Demand Predictable? A Machine Learning Approach |
-| 总字数 | 约 **4,900 词**（各节区间下限合计 4,650，上限 5,500） |
+| 总字数 | 约 **4,500 词**（各节区间下限合计 4,400，上限 5,200） |
 | 图 | **8 张**，编号 Fig. 1–Fig. 8 |
 | 表 | **3 张**，编号 Table 1–Table 3 |
 | 引用格式 | APA 7，正文 `(Author, Year)`，文献表按字母序 |
@@ -56,7 +56,7 @@
 
 ---
 
-### §II Introduction — 700–900 词 — **D**
+### §II Introduction — 450–600 词 — **D**
 
 图片要求：*clearly state your research question(s), objectives, and significance*
 
