@@ -1,6 +1,6 @@
-# When Is Bike-Sharing Demand Predictable?
+﻿# When Is Bike-Sharing Demand Predictable?
 
-**A Leakage-Free Machine Learning Approach to Hourly Demand Forecasting**
+**A Machine Learning Approach to Hourly Demand Forecasting**
 
 CSS5230 Introduction to Machine Learning for Social Science · Group Four · The Chinese University of Hong Kong, Shenzhen
 

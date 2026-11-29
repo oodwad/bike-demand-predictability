@@ -1,4 +1,4 @@
-# 报告大纲（Sections I–VII）
+﻿# 报告大纲（Sections I–VII）
 
 > D1 建立。格式严格按课程 slide「3. Scientific Report Format」，**七节、罗马数字编号、顺序不可改、不可合并**。
 > 本文件是全组写作的唯一骨架：谁写哪节、写多少、必须回答什么问题、用哪张图表。
@@ -9,7 +9,7 @@
 
 | 项 | 值 |
 |---|---|
-| 标题 | When Is Bike-Sharing Demand Predictable? A Leakage-Free Machine Learning Approach |
+| 标题 | When Is Bike-Sharing Demand Predictable? A Machine Learning Approach |
 | 总字数 | 约 **4,900 词**（各节区间下限合计 4,650，上限 5,500） |
 | 图 | **8 张**，编号 Fig. 1–Fig. 8 |
 | 表 | **3 张**，编号 Table 1–Table 3 |
