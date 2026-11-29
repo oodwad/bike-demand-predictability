@@ -97,14 +97,28 @@ Three research questions, each tied to one rung of a feature ladder:
 
 ## Data
 
-UCI Machine Learning Repository — Bike Sharing Dataset (Fanaee-T & Gama, 2013).
+**Bike Sharing Dataset** — UCI Machine Learning Repository, ID 275.
 
-- `hour.csv`: 17,379 hourly records, 17 columns (2011-01-01 → 2012-12-31)
-- `day.csv`: 731 daily records, used for consistency checks only
+[Landing page](https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset) · [Direct download](https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip) (273 KB zip) · [DOI 10.24432/C5W894](https://doi.org/10.24432/C5W894)
 
-Download instructions, row counts, verification snippet, unit notes and licence: see [`data/README.md`](data/README.md). Both CSV files are small (1.2 MB in total) and are committed under the **CC BY 4.0** licence with attribution, so the repository is runnable immediately after cloning.
+| File | Rows | Columns | Size |
+|---|---|---|---|
+| `data/raw/hour.csv` | 17,379 | 17 | 1.1 MB |
+| `data/raw/day.csv` | 731 | 16 | 56 KB |
+| `data/raw/Readme.txt` | — | — | 5.5 KB |
 
-> Note on units: `temp`, `hum`, and `windspeed` are **normalised** in this dataset (e.g. `temp = (t + 8) / 47`). Figures and text must therefore read "normalized units", **never** °C / % / m·s⁻¹.
+All three are the originals, unmodified, and are committed so the repository runs immediately after cloning. `day.csv` is used only for consistency checks; all modelling uses `hour.csv`. Variable definitions and the normalisation formulas are documented in the author's own `data/raw/Readme.txt`.
+
+> **Units.** `temp`, `atemp`, `hum` and `windspeed` are **normalised, not in their original units**. Axis labels and text therefore read "normalized units" — never °C, %, or m·s⁻¹.
+
+Two properties of the file that the analysis has to account for, both verified against the data:
+
+- **`weekday` is coded 0 = Sunday … 6 = Saturday** (2011-01-01 is a Saturday and carries `weekday = 6`), unlike Python's Monday-based convention.
+- **The hourly grid is incomplete.** 731 days × 24 hours = 17,544 slots exist, but the file has 17,379 rows, so 165 hours are absent. Lags and rolling features must therefore be built after reindexing to a complete hourly index, not by shifting rows.
+
+Licence: **CC BY 4.0**, which permits redistribution with attribution.
+
+> Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894
 
 ---
 
