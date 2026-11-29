@@ -38,6 +38,60 @@ Three research questions, each tied to one rung of a feature ladder:
 | **D** Figures & report | `notebooks/02_eda.ipynb`, `src/plots.py`, Fig. 1–3, §I · §II · §4.1 · §VI · §VII | ongoing | 🟡 |
 
 > **How to hand in**: send the notebook file, the figure files, and your section text to D. D commits everything to this repository, so `main` stays consistent. If you want to push yourself, use a `feature/<name>-<topic>` branch and open a pull request — do not push to `main` directly.
+>
+> Zip the figures rather than sending single images through a chat app — messaging apps re-compress PNGs and the 300 dpi output is lost.
+
+### Figures: use `src/plots.py`
+
+All eight report figures go through **`src/plots.py`**, so they share one visual style. Do not tune fonts or colours per figure, and do not call `plt.savefig` directly.
+
+**Where it is:** `src/plots.py` (repo root → `src` folder).
+
+**How to use it** — top of your notebook:
+
+```python
+import sys, pathlib
+sys.path.append(str(pathlib.Path.cwd().parent))   # run jupyter from the repo root
+
+import matplotlib.pyplot as plt
+import src.plots as P          # importing this applies the shared style
+```
+
+Then build a figure and save it:
+
+```python
+# line chart with a shaded period and a vertical reference line
+fig, ax = P.plot_series(dates, counts, ylabel="Hourly rentals",
+                        shade=(start, end), shade_label="start-up period",
+                        vline=split_date, vline_label="train / holdout split")
+P.save(fig, "fig01_demand_timeline")     # -> results/figures/fig01_demand_timeline.png, 300 dpi
+
+# bar chart with error bars and a baseline reference line
+fig, ax = P.plot_bar(labels, values, errors=fold_sd, baseline=naive_mae,
+                     baseline_label="seasonal naive", ylabel="MAE")
+P.save(fig, "fig04_model_comparison")
+
+# annotated heatmap
+fig, ax = P.plot_heatmap(matrix, row_labels, col_labels, cbar_label="mean rentals")
+P.save(fig, "fig02_hour_dow_heatmap")
+```
+
+| Helper | What it draws |
+|---|---|
+| `P.plot_series(...)` | line, plus optional shaded range and vertical reference line |
+| `P.plot_bar(...)` | bars with error bars, a baseline reference line, and value labels |
+| `P.plot_heatmap(...)` | heatmap with cell labels and a colour bar |
+| `P.save(fig, name)` | writes to `results/figures/` at 300 dpi; the only save path we use |
+| `P.caption(text, ax)` | one-line conclusion-style note under the figure |
+| `P.PALETTE` | the five shared colours, if you need them directly |
+
+**Check it works** before writing real figures:
+
+```bash
+python src/plots.py
+```
+
+It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored by git; delete them afterwards.
 
 ## Progress
 
