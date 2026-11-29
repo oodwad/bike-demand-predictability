@@ -1,6 +1,8 @@
-# ---- data (raw files are never committed) ----
+# ---- data: the two public CSVs are committed (CC BY 4.0), anything else is not ----
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/hour.csv
+!data/raw/day.csv
 
 # ---- python ----
 __pycache__/

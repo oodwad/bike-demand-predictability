@@ -102,7 +102,7 @@ UCI Machine Learning Repository — Bike Sharing Dataset (Fanaee-T & Gama, 2013)
 - `hour.csv`: 17,379 hourly records, 17 columns (2011-01-01 → 2012-12-31)
 - `day.csv`: 731 daily records, used for consistency checks only
 
-Download instructions, file checksums, and licence notes: see `data/README.md`. Raw data is **not** committed (`data/raw/` is gitignored).
+Download instructions, row counts, verification snippet, unit notes and licence: see [`data/README.md`](data/README.md). Both CSV files are small (1.2 MB in total) and are committed under the **CC BY 4.0** licence with attribution, so the repository is runnable immediately after cloning.
 
 > Note on units: `temp`, `hum`, and `windspeed` are **normalised** in this dataset (e.g. `temp = (t + 8) / 47`). Figures and text must therefore read "normalized units", **never** °C / % / m·s⁻¹.
 
