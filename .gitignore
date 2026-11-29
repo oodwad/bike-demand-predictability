@@ -27,3 +27,7 @@ Thumbs.db
 
 # ---- secrets ----
 .env
+
+# ---- Office temp files (Word/WPS lock files) ----
+~$*
+*.docx~
