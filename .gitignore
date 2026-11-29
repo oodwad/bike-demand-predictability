@@ -3,6 +3,7 @@ data/raw/*
 !data/raw/.gitkeep
 !data/raw/hour.csv
 !data/raw/day.csv
+!data/raw/Readme.txt
 
 # ---- python ----
 __pycache__/
