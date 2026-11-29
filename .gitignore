@@ -1,0 +1,29 @@
+# ---- data (raw files are never committed) ----
+data/raw/*
+!data/raw/.gitkeep
+
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# ---- jupyter ----
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ---- logs / temp ----
+*.log
+*.tmp
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ---- secrets ----
+.env

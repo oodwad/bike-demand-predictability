@@ -1,0 +1,120 @@
+# When Is Bike-Sharing Demand Predictable?
+
+**A Leakage-Free Machine Learning Approach to Hourly Demand Forecasting**
+
+CSS5230 Introduction to Machine Learning for Social Science · Group Four · The Chinese University of Hong Kong, Shenzhen
+
+> **状态**：v0 骨架（D1 建立）。所有 `TODO` 待对应负责人补齐。
+
+---
+
+## Overview
+
+Bike-sharing demand varies with commuting patterns, weather, and user type. Using the UCI Bike Sharing dataset (17,379 hourly records, Washington D.C., 2011–2012), we forecast demand **one hour ahead** from a forecast origin fixed at `t−1`, and ask *when* demand is predictable rather than only *how accurately* it can be predicted.
+
+Three research questions, each tied to one rung of a feature ladder:
+
+| RQ | Question | Experiment |
+|---|---|---|
+| RQ1 | How much do different **temporal feature representations** contribute? | Ladder L0 → L2 |
+| RQ2 | How much do **weather, its nonlinearities, and weather–time interactions** contribute? | Ladder L2 → L4 |
+| RQ3 | How do **registered and casual** users differ in forecasting performance and predictive patterns? | Dual models + subgroup + SHAP comparison |
+
+**Design commitments** (in response to TA feedback):
+
+1. **Chronological validation only.** Outer holdout on the last three months (2012-10-01 → 2012-12-31), inner expanding-window `TimeSeriesSplit(5, gap=1)`. No random K-fold anywhere.
+2. **All predictors available at the forecast origin.** The origin is fixed at `t−1` 23:59. Weather enters as a `t−1` observed value (persistence). Same-hour weather is deliberately excluded because it is unavailable at that origin.
+3. **Single-step direct forecasting.** Each hour uses the observed `t−1` value; no multi-step recursion.
+
+---
+
+## Project Structure
+
+| File | Owner | Description |
+|---|---|---|
+| `notebooks/01_data_and_features.ipynb` | A | Data audit, cleaning, feature ladder L0–L4, availability checks |
+| `notebooks/02_eda.ipynb` | D | Exploratory analysis: demand over time, hour × weekday, weather response (Fig. 1–3) |
+| `notebooks/03_models.ipynb` | B | Splits, expanding-window CV, baselines, three models, L0→L4 ladder, single holdout evaluation |
+| `notebooks/04_shap_and_subgroups.ipynb` | C | SHAP, four subgroup dimensions, registered vs casual comparison |
+| `src/features.py` | A | Feature construction shared by `01` and `03` |
+| `src/plots.py` | D | Figure style and save helpers, shared by all notebooks |
+| `config.yaml` | A | Split dates, ladder definitions, random seed |
+| `run_all.py` | B | Runs `01 → 02 → 03 → 04` in order |
+| `report/final_report.pdf` | D | Report, sections I–VII |
+| `slides/slides.pdf` | D | 16 slides, 20-minute presentation |
+| `docs/` | D | `outline.md`, `qa_checklist.md`, `lit_notes.md`, `data_audit.md`, `holdout_eval_log.md`, `contributions.md` |
+
+---
+
+## Data
+
+UCI Machine Learning Repository — Bike Sharing Dataset (Fanaee-T & Gama, 2013).
+
+- `hour.csv`: 17,379 hourly records, 17 columns (2011-01-01 → 2012-12-31)
+- `day.csv`: 731 daily records, used for consistency checks only
+
+Download instructions, file checksums, and licence notes: see `data/README.md`. Raw data is **not** committed (`data/raw/` is gitignored).
+
+> Note on units: `temp`, `hum`, and `windspeed` are **normalised** in this dataset (e.g. `temp = (t + 8) / 47`). Figures and text must therefore read "normalized units", **never** °C / % / m·s⁻¹.
+
+---
+
+## Methods (summary)
+
+- **Baselines**: seasonal naive (`lag168`, same hour last week) and `lag24` (same hour yesterday).
+- **Models**: Ridge Regression, Decision Tree, Random Forest.
+- **Feature ladder**: L0 raw calendar → L1 cyclical encoding → L2 + demand lags → L3 + weather at `t−1` → L4 + weather polynomials and weather × time interactions.
+- **Metrics**: MAE, RMSE, R², and relative MAE improvement over seasonal naive.
+- **Interpretation**: SHAP on the Random Forest.
+- **Subgroups**: peak / off-peak, holiday / non-holiday, severe / normal weather, registered / casual.
+
+---
+
+## Reproduce
+
+```bash
+# 1. install
+pip install -r requirements.txt
+
+# 2. place data/raw/hour.csv and data/raw/day.csv (see data/README.md)
+
+# 3. run everything
+python run_all.py
+```
+
+<!-- TODO: verify these three commands on a clean machine before submission -->
+
+---
+
+## Visualisations
+
+| Figure | Content |
+|---|---|
+| Fig. 1 | Hourly demand over time, with train / holdout boundary |
+| Fig. 2 | Mean demand by hour × weekday |
+| Fig. 3 | Weather response: demand by temperature bin, humidity and wind panels |
+| Fig. 4 | Model comparison: MAE / RMSE with fold-level error bars |
+| Fig. 5 | Feature ladder L0 → L4 |
+| Fig. 6 | SHAP beeswarm (Random Forest) |
+| Fig. 7 | SHAP ranking comparison, registered vs casual |
+| Fig. 8 | Subgroup relative MAE improvement |
+
+---
+
+## Results (to be filled)
+
+<!-- TODO: B and C fill after the holdout is opened on D3 -->
+
+---
+
+## Citation
+
+If you use this repository, please cite the dataset:
+
+> Fanaee-T, H., & Gama, J. (2013). *Bike Sharing Dataset*. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894
+
+---
+
+## Licence
+
+Code: MIT. Data: see the UCI repository terms. Raw data is not redistributed here.
