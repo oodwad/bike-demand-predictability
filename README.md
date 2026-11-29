@@ -42,7 +42,7 @@ Three research questions, each tied to one rung of a feature ladder:
 | `run_all.py` | B | Runs `01 → 02 → 03 → 04` in order |
 | `report/final_report.pdf` | D | Report, sections I–VII |
 | `slides/slides.pdf` | D | 16 slides, 20-minute presentation |
-| `docs/` | D | `outline.md`, `qa_checklist.md`, `lit_notes.md`, `data_audit.md`, `holdout_eval_log.md`, `contributions.md` |
+| `docs/` | D | `outline.md`, `qa_checklist.md`, plus working notes as the project proceeds |
 
 ---
 
