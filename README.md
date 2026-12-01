@@ -99,8 +99,8 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 ### Setup (D1)
 
 - [x] Repository skeleton, `.gitignore`, `requirements.txt`
-- [x] Report outline with section word budgets and the figure/table register
-- [x] Submission checklist
+- [x] Report outline with section word budgets and the figure/table register (`report/outline.md`)
+- [x] Submission checklist (`report/qa_checklist.md`)
 - [x] Reference library in Zotero (8 entries)
 - [x] Python environment and dependencies installed
 
@@ -172,6 +172,8 @@ those import lines in A's files, which this repository deliberately does not do.
 | `notebooks/02_eda.ipynb` | Demand over time, hour × weekday, weather response (Fig. 1–3) |
 | `results/figures/` | Fig. 1–3 at 300 dpi; `fig04`–`fig08` will follow |
 | `report/Report.docx` | The assembled report, sections I–VII |
+| `report/outline.md` | Section word budgets and the figure/table register the team writes against |
+| `report/qa_checklist.md` | Submission checklist |
 
 ### Not written yet
 
