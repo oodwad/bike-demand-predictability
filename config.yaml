@@ -1,0 +1,30 @@
+data:
+  url: https://archive.ics.uci.edu/static/public/275/bike+sharing+dataset.zip
+  sha256:
+    bike-sharing.zip: b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401
+    hour.csv: e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f
+    day.csv: a6bcf826782d3c0fbfdcbeead17cd0884185a0dafe8ff10cd48a874ee7ba18be
+    Readme.txt: b92c8628622948bf0828c43a1b315d1517c3d7fd63654730d0dea379b8e88175
+  first_hour: "2011-01-01 00:00"
+  last_hour: "2012-12-31 23:00"
+  expected_hourly_rows: 17379
+  expected_daily_rows: 731
+forecast:
+  horizon_hours: 1
+  train_start: "2011-01-15 00:00"
+  holdout_start: "2012-10-01 00:00"
+  targets: [cnt, casual, registered]
+  lags: [1, 24, 168]
+  baselines: {seasonal_naive: lag168, daily_naive: lag24}
+  peak_hours: [7, 8, 9, 17, 18, 19]
+  adverse_weather: [3, 4]
+cv: {n_splits: 5, gap: 1}
+random_seed: 42
+models: [Ridge, DecisionTreeRegressor, RandomForestRegressor]
+metrics: [MAE, RMSE, R2, relative_MAE_improvement]
+features:
+  L0: [hr, weekday, mnth, season, holiday, workingday]
+  L1: [hr_sin, hr_cos, weekday_sin, weekday_cos, mnth_sin, mnth_cos]
+  L2: [lag1, lag24, lag168]
+  L3: [temp_lag1, hum_lag1, windspeed_lag1, weathersit_lag1]
+  L4: [temp_lag1_sq, hum_lag1_sq, windspeed_lag1_sq, temp_lag1_x_peak, hum_lag1_x_peak, windspeed_lag1_x_peak, temp_lag1_x_workingday, hum_lag1_x_workingday, windspeed_lag1_x_workingday]

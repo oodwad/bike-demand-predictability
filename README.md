@@ -4,7 +4,8 @@
 
 CSS5230 Introduction to Machine Learning for Social Science · Group Four · The Chinese University of Hong Kong, Shenzhen
 
-> **状态**：v0 骨架（D1 建立）。所有 `TODO` 待对应负责人补齐。
+> **Status**: in progress. Sections II, III (3.1–3.3) and IV (4.1) are written and assembled in
+> `report/Report.docx`. Modelling results (4.2–4.5), §V and §VI are still open; see [Progress](#progress).
 
 ---
 
@@ -105,18 +106,20 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 
 ### Writing
 
-- [x] **§II Introduction** — 544 words, 8 citations, claims checked against source abstracts (`report/Section_II_Introduction.docx`)
+- [x] **§II Introduction** — 544 words, 8 citations, claims checked against source abstracts
+- [x] **§III Methodology 3.1–3.3** — data, forecast origin, feature ladder (Role A)
+- [ ] §III 3.4 Validation — *Role B*
+- [x] **§IV 4.1 Descriptive patterns** — 349 words, Fig. 1–3 (Role D)
+- [ ] §IV 4.2–4.5 — *Roles B and C*
 - [ ] §I Title and Abstract — *needs results*
-- [ ] §III Methodology (A: 3.1–3.3; B: 3.4–3.5)
-- [ ] §IV Results (D: 4.1; B: 4.2; C: 4.3–4.5)
 - [ ] §V Discussion
 - [ ] §VI Conclusion — *needs results*
-- [ ] §VII References (final, generated with Zotero)
+- [ ] §VII References (renumbered from the current `References` heading at final assembly)
 
 ### Analysis and figures
 
-- [ ] Data cleaning and feature ladder L0–L4
-- [ ] EDA figures (Fig. 1–3)
+- [x] Data cleaning and feature ladder L0–L4 (`run_role_a.py`, 11 leakage tests)
+- [x] EDA figures (Fig. 1–3) (`run_role_d.py`)
 - [ ] Model comparison (Table 1, Fig. 4)
 - [ ] Feature ladder results (Table 2, Fig. 5)
 - [ ] SHAP analysis (Fig. 6–7)
@@ -135,16 +138,26 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 
 | File | Owner | Description |
 |---|---|---|
+| `config.yaml` | A | Data URL and checksums, split dates, ladder definitions, peak hours, CV settings |
+| `src/data.py` | A | Archive/checksum verification, cleaning onto the regular hourly grid, daily reconciliation |
+| `src/features.py` | A | Target-specific one-hour-ahead designs L0–L4, with a recorded availability time per column |
+| `src/pipeline.py` | A | Fold-local preprocessing; the modelling entry point for B |
+| `src/plots.py` | D | Figure style and save helpers, shared by all notebooks |
+| `run_role_a.py` | A | Rebuilds `outputs/` and the audit tables in `results/tables/role_a_audit/` |
+| `run_role_d.py` | D | Builds Fig. 1–3 and prints every number quoted in §4.1 |
 | `notebooks/01_data_and_features.ipynb` | A | Data audit, cleaning, feature ladder L0–L4, availability checks |
 | `notebooks/02_eda.ipynb` | D | Exploratory analysis: demand over time, hour × weekday, weather response (Fig. 1–3) |
 | `notebooks/03_models.ipynb` | B | Splits, expanding-window CV, baselines, three models, L0→L4 ladder, single holdout evaluation |
 | `notebooks/04_shap_and_subgroups.ipynb` | C | SHAP, four subgroup dimensions, registered vs casual comparison |
-| `src/features.py` | A | Feature construction shared by `01` and `03` |
-| `src/plots.py` | D | Figure style and save helpers, shared by all notebooks |
-| `config.yaml` | A | Split dates, ladder definitions, random seed |
-| `run_all.py` | B | Runs `01 → 02 → 03 → 04` in order |
-| `report/` | D | `final_report.pdf` (sections I–VII), section drafts, `outline.md` (plan), `qa_checklist.md` (submission check) |
-| `slides/slides.pdf` | D | 16 slides, 20-minute presentation |
+| `tests/test_no_leakage.py` | A | 11 tests: clock lookup for every lag, fold boundaries, future-data perturbation, cross-target isolation |
+| `report/Report.docx` | D | Assembled report (sections II–IV so far) |
+| `report/outline.md` | D | Section word budgets and the figure/table register |
+| `report/qa_checklist.md` | D | Submission checklist |
+| `results/figures/` | D | Fig. 1–8 at 300 dpi |
+| `results/tables/role_a_audit/` | A | Data audit: `audit.json`, five-fold boundaries, the 165 missing hours, daily reconciliation |
+| `slides/` | D | 16 slides, 20-minute presentation |
+
+`run_all.py` is listed in the plan but is not written yet; B owns it.
 
 ---
 
@@ -156,11 +169,16 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 
 | File | Rows | Columns | Size |
 |---|---|---|---|
+| `data/raw/bike-sharing.zip` | — | — | 273 KB |
 | `data/raw/hour.csv` | 17,379 | 17 | 1.1 MB |
 | `data/raw/day.csv` | 731 | 16 | 56 KB |
 | `data/raw/Readme.txt` | — | — | 5.5 KB |
 
-All three are the originals, unmodified, and are committed so the repository runs immediately after cloning. `day.csv` is used only for consistency checks; all modelling uses `hour.csv`. Variable definitions and the normalisation formulas are documented in the author's own `data/raw/Readme.txt`.
+The three extracted files are the originals, unmodified, and are committed so the repository runs immediately after cloning. `day.csv` is used only for consistency checks; all modelling uses `hour.csv`. Variable definitions and the normalisation formulas are documented in the author's own `data/raw/Readme.txt`.
+
+The archive is committed as well, so `src.data.acquire()` verifies every SHA-256 offline and never has to reach the UCI server. The expected digests live in `config.yaml`. A git checkout can normalise line endings in the extracted text files; `acquire()` compares them with that in mind.
+
+> **Record count.** The extracted hourly CSV and the author's README agree on 17,379 records, while UCI's web metadata reports 17,389. This project uses the CSV record count, which is what the models actually see.
 
 > **Units.** `temp`, `atemp`, `hum` and `windspeed` are **normalised, not in their original units**. Axis labels and text therefore read "normalized units" — never °C, %, or m·s⁻¹.
 
@@ -169,9 +187,7 @@ Two properties of the file that the analysis has to account for, both verified a
 - **`weekday` is coded 0 = Sunday … 6 = Saturday** (2011-01-01 is a Saturday and carries `weekday = 6`), unlike Python's Monday-based convention.
 - **The hourly grid is incomplete.** 731 days × 24 hours = 17,544 slots exist, but the file has 17,379 rows, so 165 hours are absent. Lags and rolling features must therefore be built after reindexing to a complete hourly index, not by shifting rows.
 
-Licence: **CC BY 4.0**, which permits redistribution with attribution.
-
-> Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894
+Licence: **CC BY 4.0**, which permits redistribution with attribution. Cite as shown under [Citation](#citation).
 
 ---
 
@@ -188,17 +204,32 @@ Licence: **CC BY 4.0**, which permits redistribution with attribution.
 
 ## Reproduce
 
+Python 3.10+ (developed on 3.12.10). The raw data is committed, so no download is needed.
+
 ```bash
 # 1. install
 pip install -r requirements.txt
 
-# 2. place data/raw/hour.csv and data/raw/day.csv (see data/README.md)
+# 2. clean, build the L0-L4 designs, write the audit
+python run_role_a.py
+#    prints: 17,379 observed hours, 165 gaps, 14,646 development examples per target
+#    writes: outputs/   (ignored by git, ~50 MB, fully reproducible from the committed CSVs)
 
-# 3. run everything
-python run_all.py
+# 3. leak tests: lags, fold boundaries, future-data perturbation
+python -m unittest discover -s tests -v
+
+# 4. rebuild Fig. 1-3 and print every number quoted in Section 4.1
+python run_role_d.py
+
+# 5. notebooks
+jupyter lab
 ```
 
-<!-- TODO: verify these three commands on a clean machine before submission -->
+`results/tables/role_a_audit/` holds a copy of the four small files that step 2 writes into `outputs/` (`audit.json`, `cv_folds.csv`, `missing_hours.csv`, `daily_discrepancies.csv`). They are committed so the audit can be read without running anything, and they are 7 KB rather than 50 MB.
+
+`notebooks/01_data_and_features.ipynb` reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`, so step 2 has to run before that notebook is opened. `notebooks/02_eda.ipynb` reads the raw CSVs directly and does not.
+
+`outputs/` is not committed on purpose: it is a deterministic product of `run_role_a.py` from the committed CSVs, and the three availability tables alone are 26 MB. Committing it would store the same information twice.
 
 ---
 
@@ -206,7 +237,7 @@ python run_all.py
 
 | Figure | Content |
 |---|---|
-| Fig. 1 | Hourly demand over time, with train / holdout boundary |
+| Fig. 1 | Daily mean demand over time, with warm-up, train / holdout boundary and holdout shaded |
 | Fig. 2 | Mean demand by hour × weekday |
 | Fig. 3 | Weather response: demand by temperature bin, humidity and wind panels |
 | Fig. 4 | Model comparison: MAE / RMSE with fold-level error bars |
@@ -227,10 +258,10 @@ python run_all.py
 
 If you use this repository, please cite the dataset:
 
-> Fanaee-T, H., & Gama, J. (2013). *Bike Sharing Dataset*. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894
+> Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894
 
 ---
 
 ## Licence
 
-Code: MIT. Data: see the UCI repository terms. Raw data is not redistributed here.
+Code: MIT. The dataset is **CC BY 4.0** and is redistributed here in its original, unmodified form with attribution, which that licence permits.

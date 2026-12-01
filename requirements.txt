@@ -1,12 +1,20 @@
-# Python 3.10+
-# Loose bounds while developing. After the first successful end-to-end run,
-# freeze exact versions with:  pip freeze > requirements.txt
-# and re-verify on a clean environment.
+# Python 3.12 (developed and tested on 3.12.10)
 
-pandas>=2.0
-numpy>=1.24
+# ---- core analysis ----
+pandas>=2.2
+numpy>=1.26
 scikit-learn>=1.3
-matplotlib>=3.7
-shap>=0.44
+scipy>=1.11
 pyyaml>=6.0
+
+# ---- figures ----
+matplotlib>=3.7
+
+# ---- interpretation ----
+shap>=0.44
+
+# ---- notebooks ----
 jupyterlab>=4.0
+nbformat>=5.9
+ipython>=8.0
+ipykernel>=6.0
