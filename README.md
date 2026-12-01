@@ -99,9 +99,9 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 ### Setup (D1)
 
 - [x] Repository skeleton, `.gitignore`, `requirements.txt`
-- [x] Report outline with section word budgets and figure/table register (`report/outline.md`)
-- [x] Submission checklist (`report/qa_checklist.md`)
-- [x] Reference library in Zotero (9 entries)
+- [x] Report outline with section word budgets and the figure/table register
+- [x] Submission checklist
+- [x] Reference library in Zotero (8 entries)
 - [x] Python environment and dependencies installed
 
 ### Writing
@@ -136,28 +136,47 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 
 ## Project Structure
 
-| File | Owner | Description |
-|---|---|---|
-| `config.yaml` | A | Data URL and checksums, split dates, ladder definitions, peak hours, CV settings |
-| `src/data.py` | A | Archive/checksum verification, cleaning onto the regular hourly grid, daily reconciliation |
-| `src/features.py` | A | Target-specific one-hour-ahead designs L0–L4, with a recorded availability time per column |
-| `src/pipeline.py` | A | Fold-local preprocessing; the modelling entry point for B |
-| `src/plots.py` | D | Figure style and save helpers, shared by all notebooks |
-| `run_role_a.py` | A | Rebuilds `outputs/` and the audit tables in `results/tables/role_a_audit/` |
-| `run_role_d.py` | D | Builds Fig. 1–3 and prints every number quoted in §4.1 |
-| `notebooks/01_data_and_features.ipynb` | A | Data audit, cleaning, feature ladder L0–L4, availability checks |
-| `notebooks/02_eda.ipynb` | D | Exploratory analysis: demand over time, hour × weekday, weather response (Fig. 1–3) |
-| `notebooks/03_models.ipynb` | B | Splits, expanding-window CV, baselines, three models, L0→L4 ladder, single holdout evaluation |
-| `notebooks/04_shap_and_subgroups.ipynb` | C | SHAP, four subgroup dimensions, registered vs casual comparison |
-| `tests/test_no_leakage.py` | A | 11 tests: clock lookup for every lag, fold boundaries, future-data perturbation, cross-target isolation |
-| `report/Report.docx` | D | Assembled report (sections II–IV so far) |
-| `report/outline.md` | D | Section word budgets and the figure/table register |
-| `report/qa_checklist.md` | D | Submission checklist |
-| `results/figures/` | D | Fig. 1–8 at 300 dpi |
-| `results/tables/role_a_audit/` | A | Data audit: `audit.json`, five-fold boundaries, the 165 missing hours, daily reconciliation |
-| `slides/` | D | 16 slides, 20-minute presentation |
+Each role's files carry the role in their name (`run_role_a.py`, `run_role_d.py`,
+`role_a_audit/`) and the notebooks are numbered 01–04 in role order. Code that more than one role
+imports stays in the shared `src/` package, because every notebook reaches it with
+`from src.data import ...` from the repository root. Splitting `src/` by owner would mean rewriting
+those import lines in A's files, which this repository deliberately does not do.
 
-`run_all.py` is listed in the plan but is not written yet; B owns it.
+### Shared
+
+| Path | Description |
+|---|---|
+| `data/raw/` | The four original UCI files, unmodified |
+| `config.yaml` | Data URL and checksums, split dates, ladder definitions, peak hours, CV settings |
+| `src/` | The importable package, used by every notebook and script |
+| `requirements.txt` · `.gitignore` · `README.md` | Project scaffolding |
+
+### Role A — data and features
+
+| Path | Description |
+|---|---|
+| `src/data.py` | Archive and checksum verification, cleaning onto the regular hourly grid, daily reconciliation |
+| `src/features.py` | Target-specific one-hour-ahead designs L0–L4, with a recorded availability time per column |
+| `src/pipeline.py` | Fold-local preprocessing; the modelling entry point for B |
+| `run_role_a.py` | Rebuilds `outputs/` (git-ignored) and the audit |
+| `notebooks/01_data_and_features.ipynb` | Data audit, cleaning, feature ladder, availability checks |
+| `tests/test_no_leakage.py` | 11 tests: clock lookup for every lag, fold boundaries, future-data perturbation, cross-target isolation |
+| `results/tables/role_a_audit/` | `audit.json` — every check and count in §3.1 · `cv_folds.csv` — the five fold boundaries |
+
+### Role D — figures and report
+
+| Path | Description |
+|---|---|
+| `src/plots.py` | Figure style and save helpers; B, C and D all import it |
+| `run_role_d.py` | Builds Fig. 1–3 and prints every number quoted in §4.1 |
+| `notebooks/02_eda.ipynb` | Demand over time, hour × weekday, weather response (Fig. 1–3) |
+| `results/figures/` | Fig. 1–3 at 300 dpi; `fig04`–`fig08` will follow |
+| `report/Report.docx` | The assembled report, sections I–VII |
+
+### Not written yet
+
+`notebooks/03_models.ipynb` and `run_all.py` (B) · `notebooks/04_shap_and_subgroups.ipynb` (C) ·
+`slides/` (D).
 
 ---
 
@@ -225,7 +244,7 @@ python run_role_d.py
 jupyter lab
 ```
 
-`results/tables/role_a_audit/` holds a copy of the four small files that step 2 writes into `outputs/` (`audit.json`, `cv_folds.csv`, `missing_hours.csv`, `daily_discrepancies.csv`). They are committed so the audit can be read without running anything, and they are 7 KB rather than 50 MB.
+`results/tables/role_a_audit/` holds two of the small files that step 2 writes into `outputs/`: `audit.json` (every count and check behind §3.1) and `cv_folds.csv` (the five fold boundaries). They are committed so the audit can be read without running anything, and they are 4 KB rather than 50 MB.
 
 `notebooks/01_data_and_features.ipynb` reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`, so step 2 has to run before that notebook is opened. `notebooks/02_eda.ipynb` reads the raw CSVs directly and does not.
 
