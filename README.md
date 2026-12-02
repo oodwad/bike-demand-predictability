@@ -5,7 +5,8 @@
 CSS5230 Introduction to Machine Learning for Social Science · Group Four · The Chinese University of Hong Kong, Shenzhen
 
 > **Status**: in progress. Sections II, III (3.1–3.3) and IV (4.1) are written and assembled in
-> `report/Report.docx`. Modelling results (4.2–4.5), §V and §VI are still open; see [Progress](#progress).
+> `report/Report.docx`, and the modelling artefacts behind Table 1–2 and Fig. 4–5 are in the
+> repository. The §3.4–3.5 and 4.2 text, results 4.3–4.5, §V and §VI are still open; see [Progress](#progress).
 
 ---
 
@@ -34,7 +35,7 @@ Three research questions, each tied to one rung of a feature ladder:
 | Role | Deliverables | Target | Status |
 |---|---|---|---|
 | **A** Data & features | `notebooks/01_data_and_features.ipynb`, `src/features.py`, `config.yaml` | D2–D4 | ⬜ |
-| **B** Modelling & validation | `notebooks/03_models.ipynb`, `run_all.py`, Table 1–2, Fig. 4–5 | D3–D4 | ⬜ |
+| **B** Modelling & validation | `notebooks/03_models.ipynb`, `run_all.py`, Table 1–2, Fig. 4–5 | D3–D4 | 🟡 |
 | **C** Interpretation & subgroups | `notebooks/04_shap_and_subgroups.ipynb`, Table 3, Fig. 6–8 | D3–D4 | ⬜ |
 | **D** Figures & report | `notebooks/02_eda.ipynb`, `src/plots.py`, Fig. 1–3, §I · §II · §4.1 · §VI · §VII | ongoing | 🟡 |
 
@@ -83,7 +84,7 @@ P.save(fig, "fig02_hour_dow_heatmap")
 | `P.plot_bar(...)` | bars with error bars, a baseline reference line, and value labels |
 | `P.plot_heatmap(...)` | heatmap with cell labels and a colour bar |
 | `P.save(fig, name)` | writes to `results/figures/` at 300 dpi; the only save path we use |
-| `P.caption(text, ax)` | one-line conclusion-style note under the figure |
+| `P.caption(text, ax)` | one-line note under the axes. **Not used in the report**: captions are set in the Word file, so the PNGs carry no baked-in text |
 | `P.PALETTE` | the five shared colours, if you need them directly |
 
 **Check it works** before writing real figures:
@@ -120,8 +121,8 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 
 - [x] Data cleaning and feature ladder L0–L4 (`run_role_a.py`, 11 leakage tests)
 - [x] EDA figures (Fig. 1–3) (`run_role_d.py`)
-- [ ] Model comparison (Table 1, Fig. 4)
-- [ ] Feature ladder results (Table 2, Fig. 5)
+- [x] Model comparison (Table 1, Fig. 4) — Role B
+- [x] Feature ladder results (Table 2, Fig. 5) — Role B
 - [ ] SHAP analysis (Fig. 6–7)
 - [ ] Subgroup analysis (Table 3, Fig. 8)
 
@@ -163,6 +164,16 @@ those import lines in A's files, which this repository deliberately does not do.
 | `tests/test_no_leakage.py` | 11 tests: clock lookup for every lag, fold boundaries, future-data perturbation, cross-target isolation |
 | `results/tables/role_a_audit/` | `audit.json` — every check and count in §3.1 · `cv_folds.csv` — the five fold boundaries |
 
+### Role B — models and validation
+
+| Path | Description |
+|---|---|
+| `notebooks/03_models.ipynb` | Inner expanding-window CV, hyperparameter search, one holdout scoring, the L0–L4 ladder (Table 1–2, Fig. 4–5) |
+| `run_all.py` | Runs notebooks 01 → 04 in order; a missing notebook is skipped with a warning |
+| `results/tables/table1_model_comparison.csv` | Table 1 — the two baselines and three models on the holdout |
+| `results/tables/table2_feature_ladder.csv` | Table 2 — holdout MAE and ΔMAE per feature level |
+| `results/tables/holdout_by_target.csv` | Supporting `casual` / `registered` scores for Role C |
+
 ### Role D — figures and report
 
 | Path | Description |
@@ -177,8 +188,7 @@ those import lines in A's files, which this repository deliberately does not do.
 
 ### Not written yet
 
-`notebooks/03_models.ipynb` and `run_all.py` (B) · `notebooks/04_shap_and_subgroups.ipynb` (C) ·
-`slides/` (D).
+`notebooks/04_shap_and_subgroups.ipynb` (C) · `slides/` (D).
 
 ---
 
@@ -242,7 +252,13 @@ python -m unittest discover -s tests -v
 # 4. rebuild Fig. 1-3 and print every number quoted in Section 4.1
 python run_role_d.py
 
-# 5. notebooks
+# 5. every notebook in stage order, re-executed and written back in place
+python run_all.py
+#    -> Random forest uses n_jobs=-1; even pinned to one core the whole run finishes
+#       in under two minutes
+#    -> a notebook that is not in the repository yet is skipped with a warning
+
+# 6. or open them interactively
 jupyter lab
 ```
 
