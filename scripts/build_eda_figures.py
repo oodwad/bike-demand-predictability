@@ -1,9 +1,9 @@
-"""Build the Section 4.1 exploratory figures (Fig. 1-3) for Role D.
+"""Build the exploratory figures of Section 4.1 (Fig. 1-3).
 
-Runs on the shared package: imports src.data, config.yaml and the
-team's src/plots.py by file path, because both packages are named `src`.
+Reads the shared package (src.data, src/plots.py) and config.yaml, and writes
+into results/figures/.
 
-    python scripts/run_role_d.py
+    python scripts/build_eda_figures.py
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ WEEKDAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
 def load():
-    """Return Role A's cleaned hourly grid and the daily check table."""
+    """Return the cleaned hourly grid and the daily check table."""
     raw, daily = acquire(HERE / "data" / "raw", CFG)
     return clean_hourly(raw, CFG), daily
 

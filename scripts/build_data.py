@@ -1,4 +1,4 @@
-"""Build Role A artifacts without scoring the final holdout."""
+"""Build the cleaned design tables and the data audit, without scoring the holdout."""
 
 import argparse
 import json

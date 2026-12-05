@@ -1,4 +1,4 @@
-"""Fold-local preprocessing and the Role B model integration API."""
+"""Fold-local preprocessing and the modelling pipeline."""
 
 from sklearn.base import BaseEstimator, TransformerMixin, clone
 from sklearn.compose import ColumnTransformer

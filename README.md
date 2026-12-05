@@ -49,8 +49,8 @@ Three design commitments follow from the question:
 | `src/features.py` | Target-specific one-hour-ahead designs L0–L4, each column carrying the time at which it becomes available. |
 | `src/pipeline.py` | Fold-local preprocessing (median imputation, encoding, scaling) and `TimeSeriesSplit`, so nothing is fitted outside the training rows of a fold. |
 | `src/plots.py` | Figure style and the single save path to `results/figures/` at 300 dpi. Every figure in the report goes through it. |
-| `scripts/run_role_a.py` | Rebuilds `outputs/` (git-ignored) and the data audit. |
-| `scripts/run_role_d.py` | Rebuilds Fig. 1–3 and prints every number quoted in §4.1. |
+| `scripts/build_data.py` | Rebuilds `outputs/` (git-ignored) and the data audit. |
+| `scripts/build_eda_figures.py` | Rebuilds Fig. 1–3 and prints every number quoted in §4.1. |
 | `scripts/run_all.py` | Executes the notebook and writes its outputs back into the file. |
 | `scripts/test_no_leakage.py` | Eleven checks: every lag looked up by clock time, chronologically ordered folds, a future-data perturbation test, and cross-target isolation. |
 | `results/figures/` | Fig. 1–8, 300 dpi. |
@@ -127,13 +127,13 @@ pip install -r requirements.txt
 
 # 1. clean, build the L0-L4 designs, write the audit  (prints: 17,379 observed hours,
 #    165 gaps, 14,646 development examples per target; writes outputs/, ~50 MB)
-python scripts/run_role_a.py
+python scripts/build_data.py
 
 # 2. the eleven leakage checks
 python -m unittest discover -s scripts -v
 
 # 3. rebuild Fig. 1-3 and print every number quoted in §4.1
-python scripts/run_role_d.py
+python scripts/build_eda_figures.py
 
 # 4. re-execute the whole analysis and write the outputs back into the notebook
 python scripts/run_all.py
@@ -142,7 +142,7 @@ python scripts/run_all.py
 jupyter lab CSS5230_full_pipeline.ipynb
 ```
 
-The notebook does not need step 1 first: its first code cell calls the same `run()` that `scripts/run_role_a.py` calls, so a *Restart & Run All* rebuilds `outputs/` before anything reads it. Run step 1 separately only when you want those files without opening the notebook.
+The notebook does not need step 1 first: its first code cell calls the same `run()` that `scripts/build_data.py` calls, so a *Restart & Run All* rebuilds `outputs/` before anything reads it. Run step 1 separately only when you want those files without opening the notebook.
 
 `outputs/` is not committed on purpose: it is a deterministic product of step 1 from the committed CSVs, and the three availability tables alone are 26 MB. The two small files the report actually cites are copied into `results/tables/audit/` so they can be read without running anything: `audit.json` holds the data-quality checks behind §3.1, and `cv_folds.csv` holds the five expanding-window fold boundaries behind §3.4.
 
