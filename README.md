@@ -142,7 +142,7 @@ python scripts/run_all.py
 jupyter lab CSS5230_full_pipeline.ipynb
 ```
 
-Step 1 has to run before *Restart & Run All*, because part 1 of the notebook reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`. Parts 2–4 read the raw CSVs directly and do not.
+The notebook does not need step 1 first: its first code cell calls the same `run()` that `scripts/run_role_a.py` calls, so a *Restart & Run All* rebuilds `outputs/` before anything reads it. Run step 1 separately only when you want those files without opening the notebook.
 
 `outputs/` is not committed on purpose: it is a deterministic product of step 1 from the committed CSVs, and the three availability tables alone are 26 MB. The two small files the report actually cites — `audit.json` and `cv_folds.csv` — are copied into `results/tables/role_a_audit/` so they can be read without running anything.
 
