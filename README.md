@@ -144,7 +144,7 @@ jupyter lab CSS5230_full_pipeline.ipynb
 
 The notebook does not need step 1 first: its first code cell calls the same `run()` that `scripts/run_role_a.py` calls, so a *Restart & Run All* rebuilds `outputs/` before anything reads it. Run step 1 separately only when you want those files without opening the notebook.
 
-`outputs/` is not committed on purpose: it is a deterministic product of step 1 from the committed CSVs, and the three availability tables alone are 26 MB. The two small files the report actually cites — `audit.json` and `cv_folds.csv` — are copied into `results/tables/role_a_audit/` so they can be read without running anything.
+`outputs/` is not committed on purpose: it is a deterministic product of step 1 from the committed CSVs, and the three availability tables alone are 26 MB. The two small files the report actually cites are copied into `results/tables/audit/` so they can be read without running anything: `audit.json` holds the data-quality checks behind §3.1, and `cv_folds.csv` holds the five expanding-window fold boundaries behind §3.4.
 
 ---
 
