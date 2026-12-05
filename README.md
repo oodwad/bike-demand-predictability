@@ -144,6 +144,11 @@ imports stays in the shared `src/` package, because every notebook reaches it wi
 `from src.data import ...` from the repository root. Splitting `src/` by owner would mean rewriting
 those import lines in A's files, which this repository deliberately does not do.
 
+**Start with `notebooks/CSS5230_full_pipeline.ipynb`.** It is the four role notebooks concatenated
+in project order — A, D, B, C — with a banner opening each part that names the owner and lists what
+that part produces. The four numbered notebooks are the editable source; the merged one is the
+reading copy, so edit the part and re-merge rather than editing it directly.
+
 ### Shared
 
 | Path | Description |
@@ -151,6 +156,7 @@ those import lines in A's files, which this repository deliberately does not do.
 | `data/raw/` | The four original UCI files, unmodified |
 | `config.yaml` | Data URL and checksums, split dates, ladder definitions, peak hours, CV settings |
 | `src/` | The importable package, used by every notebook and script |
+| `notebooks/CSS5230_full_pipeline.ipynb` | The whole analysis, parts 1–4 in project order, one banner per role |
 | `requirements.txt` · `.gitignore` · `README.md` | Project scaffolding |
 
 ### Role A — data and features
@@ -265,16 +271,16 @@ python run_role_d.py
 # 5. every notebook in stage order, re-executed and written back in place
 python run_all.py
 #    -> Random forest uses n_jobs=-1; even pinned to one core the whole run finishes
-#       in under two minutes
+#       in a few minutes
 #    -> a notebook that is not in the repository yet is skipped with a warning
 
-# 6. or open them interactively
-jupyter lab
+# 6. or open them interactively — start with the merged notebook
+jupyter lab notebooks/CSS5230_full_pipeline.ipynb
 ```
 
 `results/tables/role_a_audit/` holds two of the small files that step 2 writes into `outputs/`: `audit.json` (every count and check behind §3.1) and `cv_folds.csv` (the five fold boundaries). They are committed so the audit can be read without running anything, and they are 4 KB rather than 50 MB.
 
-`notebooks/01_data_and_features.ipynb` reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`, so step 2 has to run before that notebook is opened. `notebooks/02_eda.ipynb` reads the raw CSVs directly and does not.
+`notebooks/01_data_and_features.ipynb` reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`, so step 2 has to run before that notebook is opened. `notebooks/02_eda.ipynb` reads the raw CSVs directly and does not. The merged notebook inherits that dependency: run step 2 once before *Restart & Run All* on it.
 
 `outputs/` is not committed on purpose: it is a deterministic product of `run_role_a.py` from the committed CSVs, and the three availability tables alone are 26 MB. Committing it would store the same information twice.
 
