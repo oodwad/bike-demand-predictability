@@ -1,3 +1,15 @@
+"""Check that no information from the future reaches the model.
+
+Eleven tests over the shared data layer and the design matrices:
+
+- every lagged column is looked up by clock time, so a gap in the hourly file
+  cannot silently shift a value from the wrong hour;
+- the five expanding-window folds never let training rows follow validation rows;
+- corrupting every value after the forecast origin leaves a prediction unchanged;
+- building one target's design cannot read another target's column.
+
+Run with:  python -m unittest discover -s leakage_checks -v
+"""
 import unittest
 
 import numpy as np

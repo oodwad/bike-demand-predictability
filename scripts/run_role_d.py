@@ -1,9 +1,9 @@
 """Build the Section 4.1 exploratory figures (Fig. 1-3) for Role D.
 
-Runs on Role A's package unchanged: imports src.data, config.yaml and the
+Runs on the shared package: imports src.data, config.yaml and the
 team's src/plots.py by file path, because both packages are named `src`.
 
-    python run_role_d.py
+    python scripts/run_role_d.py
 """
 
 from __future__ import annotations
@@ -15,11 +15,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-HERE = Path(__file__).resolve().parent
-# Works both in the shared repo (scripts at the root) and in a standalone copy.
-REPO = HERE.parent / "bike-demand-predictability"
-if not (REPO / "src" / "plots.py").is_file():
-    REPO = HERE
+HERE = Path(__file__).resolve().parents[1]
+REPO = HERE
 
 # Team plotting module, loaded by path so its `src` package does not collide.
 _spec = importlib.util.spec_from_file_location("project_plots", REPO / "src" / "plots.py")

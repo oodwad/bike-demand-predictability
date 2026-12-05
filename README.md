@@ -6,7 +6,7 @@ CSS5230 Introduction to Machine Learning for Social Science · Group Four · The
 
 > **Status**: the analysis is complete and reproducible — all eight figures and all three
 > tables are in the repository, and notebooks 01–04 re-execute end to end. The report itself
-> is part-written: §II, §III (3.1–3.3) and §IV (4.1) are assembled in `report/Report.docx`;
+> is part-written: §II, §III (3.1–3.3) and §IV (4.1) are assembled in `Report.docx`;
 > the §3.4–3.5 and §IV (4.2–4.5) prose, §V and §VI are still open. See [Progress](#progress).
 
 ---
@@ -35,10 +35,10 @@ Three research questions, each tied to one rung of a feature ladder:
 
 | Role | Deliverables | Target | Status |
 |---|---|---|---|
-| **A** Data & features | `notebooks/01_data_and_features.ipynb`, `src/features.py`, `config.yaml` | D2–D4 | ⬜ |
-| **B** Modelling & validation | `notebooks/03_models.ipynb`, `run_all.py`, Table 1–2, Fig. 4–5 | D3–D4 | 🟡 |
-| **C** Interpretation & subgroups | `notebooks/04_shap_and_subgroups.ipynb`, Table 3, Fig. 6–8 | D3–D4 | 🟡 |
-| **D** Figures & report | `notebooks/02_eda.ipynb`, `src/plots.py`, Fig. 1–3, §I · §II · §4.1 · §VI · §VII | ongoing | 🟡 |
+| **A** Data & features | `src/data.py`, `src/features.py`, `scripts/config.yaml`, notebook part 1 | D2–D4 | ⬜ |
+| **B** Modelling & validation | `scripts/run_all.py`, Table 1–2, Fig. 4–5, notebook part 3 | D3–D4 | 🟡 |
+| **C** Interpretation & subgroups | Table 3, Fig. 6–8, notebook part 4 | D3–D4 | 🟡 |
+| **D** Figures & report | `src/plots.py`, Fig. 1–3, notebook part 2, `Report.docx` | ongoing | 🟡 |
 
 > **How to hand in**: send the notebook file, the figure files, and your section text to D. D commits everything to this repository, so `main` stays consistent. If you want to push yourself, use a `feature/<name>-<topic>` branch and open a pull request — do not push to `main` directly.
 >
@@ -101,8 +101,6 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 ### Setup (D1)
 
 - [x] Repository skeleton, `.gitignore`, `requirements.txt`
-- [x] Report outline with section word budgets and the figure/table register (`report/outline.md`)
-- [x] Submission checklist (`report/qa_checklist.md`)
 - [x] Reference library in Zotero (8 entries)
 - [x] Python environment and dependencies installed
 
@@ -120,8 +118,8 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 
 ### Analysis and figures
 
-- [x] Data cleaning and feature ladder L0–L4 (`run_role_a.py`, 11 leakage tests)
-- [x] EDA figures (Fig. 1–3) (`run_role_d.py`)
+- [x] Data cleaning and feature ladder L0–L4 (`scripts/run_role_a.py`, 11 leakage checks)
+- [x] EDA figures (Fig. 1–3) (`scripts/run_role_d.py`)
 - [x] Model comparison (Table 1, Fig. 4) — Role B
 - [x] Feature ladder results (Table 2, Fig. 5) — Role B
 - [x] SHAP analysis (Fig. 6–7) — Role C
@@ -138,73 +136,37 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 
 ## Project Structure
 
-Each role's files carry the role in their name (`run_role_a.py`, `run_role_d.py`,
-`role_a_audit/`) and the notebooks are numbered 01–04 in role order. Code that more than one role
-imports stays in the shared `src/` package, because every notebook reaches it with
-`from src.data import ...` from the repository root. Splitting `src/` by owner would mean rewriting
-those import lines in A's files, which this repository deliberately does not do.
+The repository separates three kinds of file. `src/` holds the library that everything imports; `scripts/` holds the runnable entry points and the checks that back the claim that no future information reaches the model. Code that more than one part uses stays in `src/`, so the notebook reaches it with `from src.data import ...` from the repository root.
 
-**Start with `notebooks/CSS5230_full_pipeline.ipynb`.** It is the four role notebooks concatenated
-in project order — A, D, B, C — with a banner opening each part that names the owner and lists what
-that part produces. The four numbered notebooks are the editable source; the merged one is the
-reading copy, so edit the part and re-merge rather than editing it directly.
-
-### Shared
+**`CSS5230_full_pipeline.ipynb` is the study.** It runs the whole analysis in project order — data, exploratory analysis, models, interpretation — with a banner opening each part that names the member and a section number for every step. `scripts/run_all.py` re-executes it and writes the outputs back.
 
 | Path | Description |
 |---|---|
+| `CSS5230_full_pipeline.ipynb` | The whole analysis, parts 1–4 in project order |
+| `Report.docx` | The assembled report, sections I–VII |
 | `data/raw/` | The four original UCI files, unmodified |
-| `config.yaml` | Data URL and checksums, split dates, ladder definitions, peak hours, CV settings |
-| `src/` | The importable package, used by every notebook and script |
-| `notebooks/CSS5230_full_pipeline.ipynb` | The whole analysis, parts 1–4 in project order, one banner per role |
+| `src/` | The importable package, used by the notebook and every script |
+| `scripts/config.yaml` | Data URL and checksums, split dates, ladder definitions, peak hours, CV settings |
+| `scripts/run_role_a.py` | Rebuilds `outputs/` (git-ignored) and the audit |
+| `scripts/run_role_d.py` | Builds Fig. 1–3 and prints every number quoted in §4.1 |
+| `scripts/run_all.py` | Executes the notebook and writes its outputs back |
+| `scripts/test_no_leakage.py` | 11 checks: clock lookup for every lag, fold boundaries, future-data perturbation, cross-target isolation |
+| `results/figures/` | Fig. 1–8 at 300 dpi |
+| `results/tables/` | Table 1–3, the SHAP tables, and the data audit |
 | `requirements.txt` · `.gitignore` · `README.md` | Project scaffolding |
 
-### Role A — data and features
+### What is in `src/`
 
-| Path | Description |
+| Module | Description |
 |---|---|
 | `src/data.py` | Archive and checksum verification, cleaning onto the regular hourly grid, daily reconciliation |
 | `src/features.py` | Target-specific one-hour-ahead designs L0–L4, with a recorded availability time per column |
-| `src/pipeline.py` | Fold-local preprocessing; the modelling entry point for B |
-| `run_role_a.py` | Rebuilds `outputs/` (git-ignored) and the audit |
-| `notebooks/01_data_and_features.ipynb` | Data audit, cleaning, feature ladder, availability checks |
-| `tests/test_no_leakage.py` | 11 tests: clock lookup for every lag, fold boundaries, future-data perturbation, cross-target isolation |
-| `results/tables/role_a_audit/` | `audit.json` — every check and count in §3.1 · `cv_folds.csv` — the five fold boundaries |
-
-### Role B — models and validation
-
-| Path | Description |
-|---|---|
-| `notebooks/03_models.ipynb` | Inner expanding-window CV, hyperparameter search, one holdout scoring, the L0–L4 ladder (Table 1–2, Fig. 4–5) |
-| `run_all.py` | Runs notebooks 01 → 04 in order; a missing notebook is skipped with a warning |
-| `results/tables/table1_model_comparison.csv` | Table 1 — the two baselines and three models on the holdout |
-| `results/tables/table2_feature_ladder.csv` | Table 2 — holdout MAE and ΔMAE per feature level |
-| `results/tables/holdout_by_target.csv` | Supporting `casual` / `registered` scores for Role C |
-
-### Role C — interpretation and subgroups
-
-| Path | Description |
-|---|---|
-| `notebooks/04_shap_and_subgroups.ipynb` | SHAP on the three forests, Table 3, Fig. 6–8 |
-| `results/tables/table3_subgroup_errors.csv` | Table 3 — MAE, relative improvement and paired-bootstrap 95 % intervals per subgroup |
-| `results/tables/shap_importance_by_target.csv` | mean&#124;SHAP&#124; per feature, in rentals per hour, for the three targets |
-| `results/tables/shap_share_by_target.csv` | The same, as a share of each model's total — the scale Fig. 7 uses |
-
-### Role D — figures and report
-
-| Path | Description |
-|---|---|
-| `src/plots.py` | Figure style and save helpers; B, C and D all import it |
-| `run_role_d.py` | Builds Fig. 1–3 and prints every number quoted in §4.1 |
-| `notebooks/02_eda.ipynb` | Demand over time, hour × weekday, weather response (Fig. 1–3) |
-| `results/figures/` | Fig. 1–8 at 300 dpi |
-| `report/Report.docx` | The assembled report, sections I–VII |
-| `report/outline.md` | Section word budgets and the figure/table register the team writes against |
-| `report/qa_checklist.md` | Submission checklist |
+| `src/pipeline.py` | Fold-local preprocessing; the modelling entry point |
+| `src/plots.py` | Figure style and save helpers; every figure in the report goes through it |
 
 ### Not written yet
 
-`slides/` (D).
+`slides/`.
 
 ---
 
@@ -223,7 +185,7 @@ reading copy, so edit the part and re-merge rather than editing it directly.
 
 The three extracted files are the originals, unmodified, and are committed so the repository runs immediately after cloning. `day.csv` is used only for consistency checks; all modelling uses `hour.csv`. Variable definitions and the normalisation formulas are documented in the author's own `data/raw/Readme.txt`.
 
-The archive is committed as well, so `src.data.acquire()` verifies every SHA-256 offline and never has to reach the UCI server. The expected digests live in `config.yaml`. A git checkout can normalise line endings in the extracted text files; `acquire()` compares them with that in mind.
+The archive is committed as well, so `src.data.acquire()` verifies every SHA-256 offline and never has to reach the UCI server. The expected digests live in `scripts/config.yaml`. A git checkout can normalise line endings in the extracted text files; `acquire()` compares them with that in mind.
 
 > **Record count.** The extracted hourly CSV and the author's README agree on 17,379 records, while UCI's web metadata reports 17,389. This project uses the CSV record count, which is what the models actually see.
 
@@ -258,31 +220,32 @@ Python 3.10+ (developed on 3.12.10). The raw data is committed, so no download i
 pip install -r requirements.txt
 
 # 2. clean, build the L0-L4 designs, write the audit
-python run_role_a.py
+python scripts/run_role_a.py
 #    prints: 17,379 observed hours, 165 gaps, 14,646 development examples per target
 #    writes: outputs/   (ignored by git, ~50 MB, fully reproducible from the committed CSVs)
 
 # 3. leak tests: lags, fold boundaries, future-data perturbation
-python -m unittest discover -s tests -v
+python -m unittest discover -s scripts -v
 
 # 4. rebuild Fig. 1-3 and print every number quoted in Section 4.1
-python run_role_d.py
+python scripts/run_role_d.py
 
-# 5. every notebook in stage order, re-executed and written back in place
-python run_all.py
-#    -> Random forest uses n_jobs=-1; even pinned to one core the whole run finishes
+# 5. re-execute the whole analysis and write the outputs back into the notebook
+python scripts/run_all.py
+#    -> Random forest uses n_jobs=-1; even pinned to one core the run finishes
 #       in a few minutes
-#    -> a notebook that is not in the repository yet is skipped with a warning
+#    -> every table in results/tables/ and every figure in results/figures/ is
+#       regenerated by this one command
 
-# 6. or open them interactively — start with the merged notebook
-jupyter lab notebooks/CSS5230_full_pipeline.ipynb
+# 6. or open it interactively
+jupyter lab CSS5230_full_pipeline.ipynb
 ```
 
 `results/tables/role_a_audit/` holds two of the small files that step 2 writes into `outputs/`: `audit.json` (every count and check behind §3.1) and `cv_folds.csv` (the five fold boundaries). They are committed so the audit can be read without running anything, and they are 4 KB rather than 50 MB.
 
-`notebooks/01_data_and_features.ipynb` reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`, so step 2 has to run before that notebook is opened. `notebooks/02_eda.ipynb` reads the raw CSVs directly and does not. The merged notebook inherits that dependency: run step 2 once before *Restart & Run All* on it.
+Part 1 of the notebook reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`, so step 2 has to run before *Restart & Run All*. Parts 2–4 read the raw CSVs directly and do not share that dependency.
 
-`outputs/` is not committed on purpose: it is a deterministic product of `run_role_a.py` from the committed CSVs, and the three availability tables alone are 26 MB. Committing it would store the same information twice.
+`outputs/` is not committed on purpose: it is a deterministic product of `scripts/run_role_a.py` from the committed CSVs, and the three availability tables alone are 26 MB. Committing it would store the same information twice.
 
 ---
 
