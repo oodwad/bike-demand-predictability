@@ -4,9 +4,10 @@
 
 CSS5230 Introduction to Machine Learning for Social Science · Group Four · The Chinese University of Hong Kong, Shenzhen
 
-> **Status**: in progress. Sections II, III (3.1–3.3) and IV (4.1) are written and assembled in
-> `report/Report.docx`, and the modelling artefacts behind Table 1–2 and Fig. 4–5 are in the
-> repository. The §3.4–3.5 and 4.2 text, results 4.3–4.5, §V and §VI are still open; see [Progress](#progress).
+> **Status**: the analysis is complete and reproducible — all eight figures and all three
+> tables are in the repository, and notebooks 01–04 re-execute end to end. The report itself
+> is part-written: §II, §III (3.1–3.3) and §IV (4.1) are assembled in `report/Report.docx`;
+> the §3.4–3.5 and §IV (4.2–4.5) prose, §V and §VI are still open. See [Progress](#progress).
 
 ---
 
@@ -36,7 +37,7 @@ Three research questions, each tied to one rung of a feature ladder:
 |---|---|---|---|
 | **A** Data & features | `notebooks/01_data_and_features.ipynb`, `src/features.py`, `config.yaml` | D2–D4 | ⬜ |
 | **B** Modelling & validation | `notebooks/03_models.ipynb`, `run_all.py`, Table 1–2, Fig. 4–5 | D3–D4 | 🟡 |
-| **C** Interpretation & subgroups | `notebooks/04_shap_and_subgroups.ipynb`, Table 3, Fig. 6–8 | D3–D4 | ⬜ |
+| **C** Interpretation & subgroups | `notebooks/04_shap_and_subgroups.ipynb`, Table 3, Fig. 6–8 | D3–D4 | 🟡 |
 | **D** Figures & report | `notebooks/02_eda.ipynb`, `src/plots.py`, Fig. 1–3, §I · §II · §4.1 · §VI · §VII | ongoing | 🟡 |
 
 > **How to hand in**: send the notebook file, the figure files, and your section text to D. D commits everything to this repository, so `main` stays consistent. If you want to push yourself, use a `feature/<name>-<topic>` branch and open a pull request — do not push to `main` directly.
@@ -123,8 +124,8 @@ It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored
 - [x] EDA figures (Fig. 1–3) (`run_role_d.py`)
 - [x] Model comparison (Table 1, Fig. 4) — Role B
 - [x] Feature ladder results (Table 2, Fig. 5) — Role B
-- [ ] SHAP analysis (Fig. 6–7)
-- [ ] Subgroup analysis (Table 3, Fig. 8)
+- [x] SHAP analysis (Fig. 6–7) — Role C
+- [x] Subgroup analysis (Table 3, Fig. 8) — Role C
 
 ### Delivery
 
@@ -174,6 +175,15 @@ those import lines in A's files, which this repository deliberately does not do.
 | `results/tables/table2_feature_ladder.csv` | Table 2 — holdout MAE and ΔMAE per feature level |
 | `results/tables/holdout_by_target.csv` | Supporting `casual` / `registered` scores for Role C |
 
+### Role C — interpretation and subgroups
+
+| Path | Description |
+|---|---|
+| `notebooks/04_shap_and_subgroups.ipynb` | SHAP on the three forests, Table 3, Fig. 6–8 |
+| `results/tables/table3_subgroup_errors.csv` | Table 3 — MAE, relative improvement and paired-bootstrap 95 % intervals per subgroup |
+| `results/tables/shap_importance_by_target.csv` | mean&#124;SHAP&#124; per feature, in rentals per hour, for the three targets |
+| `results/tables/shap_share_by_target.csv` | The same, as a share of each model's total — the scale Fig. 7 uses |
+
 ### Role D — figures and report
 
 | Path | Description |
@@ -181,14 +191,14 @@ those import lines in A's files, which this repository deliberately does not do.
 | `src/plots.py` | Figure style and save helpers; B, C and D all import it |
 | `run_role_d.py` | Builds Fig. 1–3 and prints every number quoted in §4.1 |
 | `notebooks/02_eda.ipynb` | Demand over time, hour × weekday, weather response (Fig. 1–3) |
-| `results/figures/` | Fig. 1–3 at 300 dpi; `fig04`–`fig08` will follow |
+| `results/figures/` | Fig. 1–8 at 300 dpi |
 | `report/Report.docx` | The assembled report, sections I–VII |
 | `report/outline.md` | Section word budgets and the figure/table register the team writes against |
 | `report/qa_checklist.md` | Submission checklist |
 
 ### Not written yet
 
-`notebooks/04_shap_and_subgroups.ipynb` (C) · `slides/` (D).
+`slides/` (D).
 
 ---
 

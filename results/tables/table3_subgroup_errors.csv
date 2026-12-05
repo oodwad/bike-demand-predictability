@@ -1,0 +1,9 @@
+dimension,subgroup,target,n,MAE,RMSE,relative_MAE_improvement_pct,MAE_CI95_low,MAE_CI95_high,rel_improvement_CI95_low,rel_improvement_CI95_high,naive_MAE
+Time of day,"Peak hours (07-09, 17-19)",cnt,528,54.36,77.85,53.26,49.77,59.15,48.81,56.8,116.29
+Time of day,Off-peak hours,cnt,1570,23.29,38.04,56.76,21.74,24.75,54.2,59.14,53.85
+Calendar,Holiday,cnt,94,39.4,59.4,70.29,31.77,47.93,64.06,75.29,132.6
+Calendar,Non-holiday,cnt,2004,30.72,50.64,53.88,29.0,32.39,51.45,56.03,66.61
+Weather,Adverse weather (weathersit 3),cnt,154,43.53,72.52,66.35,34.07,52.3,60.8,71.57,129.38
+Weather,Normal weather,cnt,1944,30.12,48.97,53.53,28.63,31.72,51.13,56.0,64.83
+User type,Registered users,registered,2098,27.64,46.83,51.33,25.82,29.27,49.11,53.71,56.79
+User type,Casual users,casual,2098,7.72,13.37,58.45,7.29,8.21,55.75,61.11,18.57
