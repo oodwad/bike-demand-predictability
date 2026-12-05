@@ -4,11 +4,6 @@
 
 CSS5230 Introduction to Machine Learning for Social Science · Group Four · The Chinese University of Hong Kong, Shenzhen
 
-> **Status**: the analysis is complete and reproducible — all eight figures and all three
-> tables are in the repository, and notebooks 01–04 re-execute end to end. The report itself
-> is part-written: §II, §III (3.1–3.3) and §IV (4.1) are assembled in `Report.docx`;
-> the §3.4–3.5 and §IV (4.2–4.5) prose, §V and §VI are still open. See [Progress](#progress).
-
 ---
 
 ## Overview
@@ -23,150 +18,44 @@ Three research questions, each tied to one rung of a feature ladder:
 | RQ2 | How much do **weather, its nonlinearities, and weather–time interactions** contribute? | Ladder L2 → L4 |
 | RQ3 | How do **registered and casual** users differ in forecasting performance and predictive patterns? | Dual models + subgroup + SHAP comparison |
 
-**Design commitments** (in response to TA feedback):
+Three design commitments follow from the question:
 
 1. **Chronological validation only.** Outer holdout on the last three months (2012-10-01 → 2012-12-31), inner expanding-window `TimeSeriesSplit(5, gap=1)`. No random K-fold anywhere.
-2. **All predictors available at the forecast origin.** The origin is fixed at `t−1` 23:59. Weather enters as a `t−1` observed value (persistence). Same-hour weather is deliberately excluded because it is unavailable at that origin.
+2. **All predictors available at the forecast origin.** The origin is fixed at `t−1` 23:59. Weather enters as a `t−1` observed value (persistence). Same-hour weather is deliberately excluded because it is unavailable at that origin, and is used only to label subgroups after the fact.
 3. **Single-step direct forecasting.** Each hour uses the observed `t−1` value; no multi-step recursion.
 
 ---
 
-## What each person delivers
+## What each person did
 
-| Role | Deliverables | Target | Status |
-|---|---|---|---|
-| **A** Data & features | `src/data.py`, `src/features.py`, `scripts/config.yaml`, notebook part 1 | D2–D4 | ⬜ |
-| **B** Modelling & validation | `scripts/run_all.py`, Table 1–2, Fig. 4–5, notebook part 3 | D3–D4 | 🟡 |
-| **C** Interpretation & subgroups | Table 3, Fig. 6–8, notebook part 4 | D3–D4 | 🟡 |
-| **D** Figures & report | `src/plots.py`, Fig. 1–3, notebook part 2, `Report.docx` | ongoing | 🟡 |
-
-> **How to hand in**: send the notebook file, the figure files, and your section text to D. D commits everything to this repository, so `main` stays consistent. If you want to push yourself, use a `feature/<name>-<topic>` branch and open a pull request — do not push to `main` directly.
->
-> Zip the figures rather than sending single images through a chat app — messaging apps re-compress PNGs and the 300 dpi output is lost.
-
-### Figures: use `src/plots.py`
-
-All eight report figures go through **`src/plots.py`**, so they share one visual style. Do not tune fonts or colours per figure, and do not call `plt.savefig` directly.
-
-**Where it is:** `src/plots.py` (repo root → `src` folder).
-
-**How to use it** — top of your notebook:
-
-```python
-import sys, pathlib
-sys.path.append(str(pathlib.Path.cwd().parent))   # run jupyter from the repo root
-
-import matplotlib.pyplot as plt
-import src.plots as P          # importing this applies the shared style
-```
-
-Then build a figure and save it:
-
-```python
-# line chart with a shaded period and a vertical reference line
-fig, ax = P.plot_series(dates, counts, ylabel="Hourly rentals",
-                        shade=(start, end), shade_label="start-up period",
-                        vline=split_date, vline_label="train / holdout split")
-P.save(fig, "fig01_demand_timeline")     # -> results/figures/fig01_demand_timeline.png, 300 dpi
-
-# bar chart with error bars and a baseline reference line
-fig, ax = P.plot_bar(labels, values, errors=fold_sd, baseline=naive_mae,
-                     baseline_label="seasonal naive", ylabel="MAE")
-P.save(fig, "fig04_model_comparison")
-
-# annotated heatmap
-fig, ax = P.plot_heatmap(matrix, row_labels, col_labels, cbar_label="mean rentals")
-P.save(fig, "fig02_hour_dow_heatmap")
-```
-
-| Helper | What it draws |
+| | Contribution |
 |---|---|
-| `P.plot_series(...)` | line, plus optional shaded range and vertical reference line |
-| `P.plot_bar(...)` | bars with error bars, a baseline reference line, and value labels |
-| `P.plot_heatmap(...)` | heatmap with cell labels and a colour bar |
-| `P.save(fig, name)` | writes to `results/figures/` at 300 dpi; the only save path we use |
-| `P.caption(text, ax)` | one-line note under the axes. **Not used in the report**: captions are set in the Word file, so the PNGs carry no baked-in text |
-| `P.PALETTE` | the five shared colours, if you need them directly |
-
-**Check it works** before writing real figures:
-
-```bash
-python src/plots.py
-```
-
-It writes two `_selftest_*.png` files into `results/figures/`. Those are ignored by git; delete them afterwards.
-
-## Progress
-
-### Setup (D1)
-
-- [x] Repository skeleton, `.gitignore`, `requirements.txt`
-- [x] Reference library in Zotero (8 entries)
-- [x] Python environment and dependencies installed
-
-### Writing
-
-- [x] **§II Introduction** — 544 words, 8 citations, claims checked against source abstracts
-- [x] **§III Methodology 3.1–3.3** — data, forecast origin, feature ladder (Role A)
-- [ ] §III 3.4 Validation — *Role B*
-- [x] **§IV 4.1 Descriptive patterns** — 349 words, Fig. 1–3 (Role D)
-- [ ] §IV 4.2–4.5 — *Roles B and C*
-- [ ] §I Title and Abstract — *needs results*
-- [ ] §V Discussion
-- [ ] §VI Conclusion — *needs results*
-- [ ] §VII References (renumbered from the current `References` heading at final assembly)
-
-### Analysis and figures
-
-- [x] Data cleaning and feature ladder L0–L4 (`scripts/run_role_a.py`, 11 leakage checks)
-- [x] EDA figures (Fig. 1–3) (`scripts/run_role_d.py`)
-- [x] Model comparison (Table 1, Fig. 4) — Role B
-- [x] Feature ladder results (Table 2, Fig. 5) — Role B
-- [x] SHAP analysis (Fig. 6–7) — Role C
-- [x] Subgroup analysis (Table 3, Fig. 8) — Role C
-
-### Delivery
-
-- [ ] Report PDF (sections I–VII)
-- [ ] Slides (16 pages)
-- [ ] Presentation video (20 minutes, 4 × 5 min)
-- [ ] Public repository tagged `v1.0`
+| **Yang Xinyi** | Data and features. Verified and cleaned the raw file onto a complete hourly clock grid, fixed the one-hour-ahead information set, built the nested feature sets L0–L4, and wrote the eleven leakage checks. |
+| **Zhou Yuzhu** | Exploratory analysis and the report. Produced Fig. 1–3 and the descriptive numbers in §4.1, set the figure style shared by all eight figures, and assembled the manuscript. |
+| **Zhang Yunzhou** | Models and validation. Set up the chronological inner CV, the two naive baselines and the three models, ran the feature ladder, and produced Table 1–2 and Fig. 4–5. |
+| **Wang Shuhan** | Interpretation and subgroups. Computed SHAP for the three forests, compared what the registered and casual models rely on, and produced Table 3 and Fig. 6–8. |
 
 ---
 
-## Project Structure
-
-The repository separates three kinds of file. `src/` holds the library that everything imports; `scripts/` holds the runnable entry points and the checks that back the claim that no future information reaches the model. Code that more than one part uses stays in `src/`, so the notebook reaches it with `from src.data import ...` from the repository root.
-
-**`CSS5230_full_pipeline.ipynb` is the study.** It runs the whole analysis in project order — data, exploratory analysis, models, interpretation — with a banner opening each part that names the member and a section number for every step. `scripts/run_all.py` re-executes it and writes the outputs back.
+## What is in this repository
 
 | Path | Description |
 |---|---|
-| `CSS5230_full_pipeline.ipynb` | The whole analysis, parts 1–4 in project order |
-| `Report.docx` | The assembled report, sections I–VII |
-| `data/raw/` | The four original UCI files, unmodified |
-| `src/` | The importable package, used by the notebook and every script |
-| `scripts/config.yaml` | Data URL and checksums, split dates, ladder definitions, peak hours, CV settings |
-| `scripts/run_role_a.py` | Rebuilds `outputs/` (git-ignored) and the audit |
-| `scripts/run_role_d.py` | Builds Fig. 1–3 and prints every number quoted in §4.1 |
-| `scripts/run_all.py` | Executes the notebook and writes its outputs back |
-| `scripts/test_no_leakage.py` | 11 checks: clock lookup for every lag, fold boundaries, future-data perturbation, cross-target isolation |
-| `results/figures/` | Fig. 1–8 at 300 dpi |
-| `results/tables/` | Table 1–3, the SHAP tables, and the data audit |
-| `requirements.txt` · `.gitignore` · `README.md` | Project scaffolding |
-
-### What is in `src/`
-
-| Module | Description |
-|---|---|
-| `src/data.py` | Archive and checksum verification, cleaning onto the regular hourly grid, daily reconciliation |
-| `src/features.py` | Target-specific one-hour-ahead designs L0–L4, with a recorded availability time per column |
-| `src/pipeline.py` | Fold-local preprocessing; the modelling entry point |
-| `src/plots.py` | Figure style and save helpers; every figure in the report goes through it |
-
-### Not written yet
-
-`slides/`.
+| `CSS5230_full_pipeline.ipynb` | The whole analysis, parts 1–4 in project order. Executed, so every table renders inline; `scripts/run_all.py` re-runs it. |
+| `Report.docx` | The written report, sections I–VII. |
+| `config.yaml` | Single source of parameters: data URL and SHA-256 digests, split dates, the L0–L4 column lists, peak hours, CV settings, random seed. Every module reads it through `src.data.load_config()`. |
+| `data/raw/` | The four original UCI files, unmodified. |
+| `src/data.py` | Archive and checksum verification, cleaning onto the regular hourly grid, daily reconciliation. |
+| `src/features.py` | Target-specific one-hour-ahead designs L0–L4, each column carrying the time at which it becomes available. |
+| `src/pipeline.py` | Fold-local preprocessing (median imputation, encoding, scaling) and `TimeSeriesSplit`, so nothing is fitted outside the training rows of a fold. |
+| `src/plots.py` | Figure style and the single save path to `results/figures/` at 300 dpi. Every figure in the report goes through it. |
+| `scripts/run_role_a.py` | Rebuilds `outputs/` (git-ignored) and the data audit. |
+| `scripts/run_role_d.py` | Rebuilds Fig. 1–3 and prints every number quoted in §4.1. |
+| `scripts/run_all.py` | Executes the notebook and writes its outputs back into the file. |
+| `scripts/test_no_leakage.py` | Eleven checks: every lag looked up by clock time, chronologically ordered folds, a future-data perturbation test, and cross-target isolation. |
+| `results/figures/` | Fig. 1–8, 300 dpi. |
+| `results/tables/` | Table 1–3, the two SHAP tables, the per-target holdout scores, and the data audit the report's §3.1 cites. |
+| `requirements.txt` · `.gitignore` | Dependencies and ignore rules. |
 
 ---
 
@@ -185,7 +74,7 @@ The repository separates three kinds of file. `src/` holds the library that ever
 
 The three extracted files are the originals, unmodified, and are committed so the repository runs immediately after cloning. `day.csv` is used only for consistency checks; all modelling uses `hour.csv`. Variable definitions and the normalisation formulas are documented in the author's own `data/raw/Readme.txt`.
 
-The archive is committed as well, so `src.data.acquire()` verifies every SHA-256 offline and never has to reach the UCI server. The expected digests live in `scripts/config.yaml`. A git checkout can normalise line endings in the extracted text files; `acquire()` compares them with that in mind.
+The archive is committed as well, so `src.data.acquire()` verifies every SHA-256 offline and never has to reach the UCI server. A git checkout can normalise line endings in the extracted text files; `acquire()` compares them with that in mind.
 
 > **Record count.** The extracted hourly CSV and the author's README agree on 17,379 records, while UCI's web metadata reports 17,389. This project uses the CSV record count, which is what the models actually see.
 
@@ -196,18 +85,36 @@ Two properties of the file that the analysis has to account for, both verified a
 - **`weekday` is coded 0 = Sunday … 6 = Saturday** (2011-01-01 is a Saturday and carries `weekday = 6`), unlike Python's Monday-based convention.
 - **The hourly grid is incomplete.** 731 days × 24 hours = 17,544 slots exist, but the file has 17,379 rows, so 165 hours are absent. Lags and rolling features must therefore be built after reindexing to a complete hourly index, not by shifting rows.
 
-Licence: **CC BY 4.0**, which permits redistribution with attribution. Cite as shown under [Citation](#citation).
+---
+
+## Methods
+
+- **Baselines**: seasonal naive (`lag168`, same hour last week) and `lag24` (same hour yesterday).
+- **Models**: Ridge regression, decision tree, random forest. Hyperparameters chosen by inner-CV MAE on the development period.
+- **Feature ladder**: L0 raw calendar → L1 cyclical encoding → L2 + demand lags → L3 + weather at `t−1` → L4 + weather polynomials and weather × time interactions.
+- **Metrics**: MAE, RMSE, R², and relative MAE improvement over seasonal naive.
+- **Interpretation**: SHAP on the random forest, with the one-hot columns summed back to their source feature.
+- **Subgroups**: peak / off-peak, holiday / non-holiday, adverse / normal weather, registered / casual.
 
 ---
 
-## Methods (summary)
+## Results
 
-- **Baselines**: seasonal naive (`lag168`, same hour last week) and `lag24` (same hour yesterday).
-- **Models**: Ridge Regression, Decision Tree, Random Forest.
-- **Feature ladder**: L0 raw calendar → L1 cyclical encoding → L2 + demand lags → L3 + weather at `t−1` → L4 + weather polynomials and weather × time interactions.
-- **Metrics**: MAE, RMSE, R², and relative MAE improvement over seasonal naive.
-- **Interpretation**: SHAP on the Random Forest.
-- **Subgroups**: peak / off-peak, holiday / non-holiday, severe / normal weather, registered / casual.
+The holdout is the 2,098 hours of 2012-10-01 → 2012-12-31. Models are fitted on 14,646 development hours and scored once.
+
+| Model | MAE | RMSE | R² | vs seasonal naive |
+|---|---|---|---|---|
+| Seasonal naive | 69.56 | 114.85 | 0.68 | — |
+| Daily naive | 75.58 | 125.95 | 0.61 | −8.6 % |
+| Ridge regression | 50.68 | 74.95 | 0.86 | +27.2 % |
+| Decision tree | 38.77 | 65.31 | 0.90 | +44.3 % |
+| Random forest | 31.11 | 51.07 | 0.94 | +55.3 % |
+
+**Demand history does almost all the work.** Adding the three demand lags (L2) takes the random forest from MAE 92.87 to 30.02. The weather block (L3) and the interaction block (L4) then change it by −0.4 % and −3.2 %, that is, not at all or slightly worse. Cyclical encoding helps the linear model a great deal (134.18 → 104.61) and the forest not at all.
+
+**What the forest relies on.** For total demand, `lag1` accounts for 52.9 % of the total mean |SHAP| and the three demand lags together for 76.8 %; all thirteen weather columns together account for 6.9 %.
+
+**Error is not uniform across scenarios.** Relative improvement over the naive baseline is largest on holidays (70.3 %, n = 94) and in adverse weather (66.3 %, n = 154), smallest at peak hours (53.3 %, n = 528) and for registered demand (51.3 %). Casual demand improves more in relative terms (58.5 % against 51.3 %) while its absolute error stays far smaller (MAE 7.72 against 27.64). The holiday row rests on 94 hours and is reported with that caveat.
 
 ---
 
@@ -216,57 +123,28 @@ Licence: **CC BY 4.0**, which permits redistribution with attribution. Cite as s
 Python 3.10+ (developed on 3.12.10). The raw data is committed, so no download is needed.
 
 ```bash
-# 1. install
 pip install -r requirements.txt
 
-# 2. clean, build the L0-L4 designs, write the audit
+# 1. clean, build the L0-L4 designs, write the audit  (prints: 17,379 observed hours,
+#    165 gaps, 14,646 development examples per target; writes outputs/, ~50 MB)
 python scripts/run_role_a.py
-#    prints: 17,379 observed hours, 165 gaps, 14,646 development examples per target
-#    writes: outputs/   (ignored by git, ~50 MB, fully reproducible from the committed CSVs)
 
-# 3. leak tests: lags, fold boundaries, future-data perturbation
+# 2. the eleven leakage checks
 python -m unittest discover -s scripts -v
 
-# 4. rebuild Fig. 1-3 and print every number quoted in Section 4.1
+# 3. rebuild Fig. 1-3 and print every number quoted in §4.1
 python scripts/run_role_d.py
 
-# 5. re-execute the whole analysis and write the outputs back into the notebook
+# 4. re-execute the whole analysis and write the outputs back into the notebook
 python scripts/run_all.py
-#    -> Random forest uses n_jobs=-1; even pinned to one core the run finishes
-#       in a few minutes
-#    -> every table in results/tables/ and every figure in results/figures/ is
-#       regenerated by this one command
 
-# 6. or open it interactively
+# or open it interactively
 jupyter lab CSS5230_full_pipeline.ipynb
 ```
 
-`results/tables/role_a_audit/` holds two of the small files that step 2 writes into `outputs/`: `audit.json` (every count and check behind §3.1) and `cv_folds.csv` (the five fold boundaries). They are committed so the audit can be read without running anything, and they are 4 KB rather than 50 MB.
+Step 1 has to run before *Restart & Run All*, because part 1 of the notebook reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`. Parts 2–4 read the raw CSVs directly and do not.
 
-Part 1 of the notebook reads `outputs/missing_hours.csv` and `outputs/cv_folds.csv`, so step 2 has to run before *Restart & Run All*. Parts 2–4 read the raw CSVs directly and do not share that dependency.
-
-`outputs/` is not committed on purpose: it is a deterministic product of `scripts/run_role_a.py` from the committed CSVs, and the three availability tables alone are 26 MB. Committing it would store the same information twice.
-
----
-
-## Visualisations
-
-| Figure | Content |
-|---|---|
-| Fig. 1 | Daily mean demand over time, with warm-up, train / holdout boundary and holdout shaded |
-| Fig. 2 | Mean demand by hour × weekday |
-| Fig. 3 | Weather response: demand by temperature bin, humidity and wind panels |
-| Fig. 4 | Model comparison: MAE / RMSE with fold-level error bars |
-| Fig. 5 | Feature ladder L0 → L4 |
-| Fig. 6 | SHAP beeswarm (Random Forest) |
-| Fig. 7 | SHAP ranking comparison, registered vs casual |
-| Fig. 8 | Subgroup relative MAE improvement |
-
----
-
-## Results (to be filled)
-
-<!-- TODO: B and C fill after the holdout is opened on D3 -->
+`outputs/` is not committed on purpose: it is a deterministic product of step 1 from the committed CSVs, and the three availability tables alone are 26 MB. The two small files the report actually cites — `audit.json` and `cv_folds.csv` — are copied into `results/tables/role_a_audit/` so they can be read without running anything.
 
 ---
 

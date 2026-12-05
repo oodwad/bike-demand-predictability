@@ -14,7 +14,7 @@ WEATHER = ["temp", "hum", "windspeed"]
 TARGETS = ["cnt", "casual", "registered"]
 
 
-def load_config(path=ROOT / "scripts" / "config.yaml"):
+def load_config(path=ROOT / "config.yaml"):
     with Path(path).open(encoding="utf-8") as stream:
         return yaml.safe_load(stream)
 
