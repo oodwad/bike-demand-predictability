@@ -43,7 +43,7 @@ Three design commitments follow from the question:
 |---|---|
 | `CSS5230_full_pipeline.ipynb` | The whole analysis, parts 1–4 in project order. Executed, so every table renders inline; `scripts/run_all.py` re-runs it. |
 | `CSS5230ProjectReport-FourPeople-20261207.pdf` | The written report, sections I–VII, with the code in Appendix C. The Word source is kept locally and git-ignored. |
-| `CSS5230-FourPeople-final.pptx` | The presentation deck, 26 slides across sections 1–5, one template. |
+| `CSS5230ProjectPresentation-[G9_Four_People]-[SubmissionDate-20261207].pptx` | The presentation deck, 26 slides across sections 1–5, one template. |
 | `config.yaml` | Single source of parameters: data URL and SHA-256 digests, split dates, the L0–L4 column lists, peak hours, CV settings, random seed. Every module reads it through `src.data.load_config()`. |
 | `data/raw/` | The four original UCI files, unmodified. |
 | `src/data.py` | Archive and checksum verification, cleaning onto the regular hourly grid, daily reconciliation. |
